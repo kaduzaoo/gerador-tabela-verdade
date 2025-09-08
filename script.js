@@ -15,10 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const numVariables = parseInt(numVariablesSelect.value);
         const selectedGates = getSelectedGates();
         
-        if (selectedGates.length === 0) {
-            alert('Por favor, selecione pelo menos uma porta lógica!');
-            return;
-        }
+
         
         generateTruthTable(numVariables, selectedGates);
         updateCustomInputOptions(numVariables, selectedGates);
