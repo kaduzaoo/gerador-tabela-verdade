@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Tabela Verdade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gerador de Tabela Verdade</h1>
+        <div class="controls">
+            <label for="numVariables">Número de Variáveis:</label>
+            <select id="numVariables">
+                <option value="2">2 (A, B)</option>
+                <option value="3">3 (A, B, C)</option>
+                <option value="4">4 (A, B, C, D)</option>
+                <option value="5">5 (A, B, C, D, E)</option>
+            </select>
+            
+            <div class="logic-gates">
+                <label>Selecione as Portas Lógicas:</label>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" value="AND" checked> AND</label>
+                    <label><input type="checkbox" value="OR"> OR</label>
+                    <label><input type="checkbox" value="NOR"> NOR</label>
+                    <label><input type="checkbox" value="XOR"> XOR</label>
+                    <label><input type="checkbox" value="NXOR"> NXOR</label>
+                    <label><input type="checkbox" value="NAND"> NAND</label>
+                </div>
+            </div>
+            
+            <button id="generateTable">Gerar Tabela</button>
+        </div>
+        <div id="truthTableContainer">
+            <!-- A tabela verdade será gerada aqui -->
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
