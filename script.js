@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentVariables = [];
     let currentGates = [];
 
-    // Event listener for generating the main truth table
     generateTableButton.addEventListener('click', () => {
         const numVariables = parseInt(numVariablesSelect.value);
         const selectedGates = getSelectedGates();
@@ -25,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCustomInputOptions(numVariables, selectedGates);
     });
 
-    // Event listener for adding a custom column
     addCustomColumnButton.addEventListener('click', () => {
         const customGate = customGateSelect.value;
         const input1 = customInput1Select.value;
@@ -50,19 +48,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const numRows = Math.pow(2, numVars);
         currentTruthTableData = [];
 
-        // Generate all possible combinations and initial gate outputs
         for (let i = 0; i < numRows; i++) {
             const row = {};
             const values = [];
             
-            // Generate binary representation for each variable
             for (let j = numVars - 1; j >= 0; j--) {
                 const value = (i >> j) & 1;
                 values.push(value);
-                row[currentVariables[numVars - 1 - j]] = value; // Store variable values
+                row[currentVariables[numVars - 1 - j]] = value;
             }
             
-            // Calculate output for each selected gate
             currentGates.forEach(gate => {
                 row[gate] = applyLogic(gate, values);
             });
@@ -75,7 +70,6 @@ document.addEventListener('DOMContentLoaded', () => {
         let tableHTML = `<h2>Tabela Verdade (${currentVariables.length} variáveis)</h2>`;
         tableHTML += '<table>';
         
-        // Headers
         tableHTML += '<tr>';
         currentVariables.forEach(variable => {
             tableHTML += `<th>${variable}</th>`;
@@ -83,7 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
         currentGates.forEach(gate => {
             tableHTML += `<th>${gate}</th>`;
         });
-        // Add custom column headers if any
         Object.keys(currentTruthTableData[0] || {}).forEach(key => {
             if (!currentVariables.includes(key) && !currentGates.includes(key)) {
                 tableHTML += `<th>${key}</th>`;
@@ -91,7 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         tableHTML += '</tr>';
         
-        // Rows
         currentTruthTableData.forEach(row => {
             tableHTML += '<tr>';
             currentVariables.forEach(variable => {
@@ -100,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
             currentGates.forEach(gate => {
                 tableHTML += `<td>${row[gate]}</td>`;
             });
-            // Add custom column values
             Object.keys(row).forEach(key => {
                 if (!currentVariables.includes(key) && !currentGates.includes(key)) {
                     tableHTML += `<td>${row[key]}</td>`;
@@ -111,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         
         tableHTML += '</table>';
         
-        // Add legend
         tableHTML += '<div class="legend">';
         tableHTML += '<h3>Legenda das Portas Lógicas:</h3>';
         tableHTML += '<ul>';
@@ -151,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Check if column already exists
         if (Object.keys(currentTruthTableData[0]).includes(newColumnName)) {
             alert(`A coluna '${newColumnName}' já existe.`);
             return;
@@ -165,7 +154,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (input2) {
                 result = applyLogic(gate, [val1, val2]);
             } else {
-                // For single input gates like NOT (though NOT is not in the list, good to handle)
                 result = applyLogic(gate, [val1]);
             }
             row[newColumnName] = result;
@@ -174,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function applyLogic(gate, values) {
-        // Ensure values are treated as numbers
         const numericValues = values.map(v => parseInt(v));
 
         switch (gate) {
@@ -185,10 +172,8 @@ document.addEventListener('DOMContentLoaded', () => {
             case 'NOR':
                 return numericValues.some(v => v === 1) ? 0 : 1;
             case 'XOR':
-                // XOR for multiple inputs: odd number of 1s results in 1
                 return numericValues.filter(v => v === 1).length % 2 === 1 ? 1 : 0;
             case 'NXOR':
-                // NXOR for multiple inputs: even number of 1s results in 1
                 return numericValues.filter(v => v === 1).length % 2 === 0 ? 1 : 0;
             case 'NAND':
                 return numericValues.every(v => v === 1) ? 0 : 1;
