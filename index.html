@@ -21,16 +21,36 @@
             <div class="logic-gates">
                 <label>Selecione as Portas Lógicas:</label>
                 <div class="checkbox-group">
-                    <label><input type="checkbox" value="AND" checked> AND</label>
-                    <label><input type="checkbox" value="OR"> OR</label>
-                    <label><input type="checkbox" value="NOR"> NOR</label>
-                    <label><input type="checkbox" value="XOR"> XOR</label>
-                    <label><input type="checkbox" value="NXOR"> NXOR</label>
-                    <label><input type="checkbox" value="NAND"> NAND</label>
+                    <label><input type="checkbox" value="AND" checked> AND ( & )</label>
+                    <label><input type="checkbox" value="OR"> OR ( | )</label>
+                    <label><input type="checkbox" value="NOR"> NOR ( ↓ )</label>
+                    <label><input type="checkbox" value="XOR"> XOR ( ⊕ )</label>
+                    <label><input type="checkbox" value="NXOR"> NXOR ( ⊙ )</label>
+                    <label><input type="checkbox" value="NAND"> NAND ( ↑ )</label>
                 </div>
             </div>
             
             <button id="generateTable">Gerar Tabela</button>
+        </div>
+
+        <div class="custom-calculation">
+            <h2>Cálculo Personalizado</h2>
+            <div class="calculation-controls">
+                <label for="customGate">Porta Lógica:</label>
+                <select id="customGate">
+                    <option value="AND">AND ( & )</option>
+                    <option value="OR">OR ( | )</option>
+                    <option value="NOR">NOR ( ↓ )</option>
+                    <option value="XOR">XOR ( ⊕ )</option>
+                    <option value="NXOR">NXOR ( ⊙ )</option>
+                    <option value="NAND">NAND ( ↑ )</option>
+                </select>
+                <label for="customInput1">Entrada 1:</label>
+                <select id="customInput1"></select>
+                <label for="customInput2">Entrada 2 (opcional):</label>
+                <select id="customInput2"></select>
+                <button id="addCustomColumn">Adicionar Coluna Personalizada</button>
+            </div>
         </div>
         <div id="truthTableContainer">
             <!-- A tabela verdade será gerada aqui -->
