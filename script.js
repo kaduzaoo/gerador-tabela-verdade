@@ -136,8 +136,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateCustomInputOptions(numVars, gates) {
         const availableInputs = [...currentVariables, ...currentGates];
         
-        customInput1Select.innerHTML = ";
-        customInput2Select.innerHTML = ";
+        customInput1Select.innerHTML = "<option value=\"\">Selecione...</option>";
+        customInput2Select.innerHTML = "<option value=\"\">Selecione...</option>";
 
         availableInputs.forEach(input => {
             const option1 = document.createElement("option");
@@ -230,7 +230,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 i++;
                 continue;
             }
-            if (char === "(" || char === ")" || operators[char]) {
+            if (char === "(" || char === ")") {
+                tokens.push(char);
+                i++;
+            } else if (char === "." || char === "+" || char === "!") { // Adicionado para reconhecer os operadores
                 tokens.push(char);
                 i++;
             } else if (/[A-E]/.test(char)) {
